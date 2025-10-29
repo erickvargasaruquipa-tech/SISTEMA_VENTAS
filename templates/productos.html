@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center">
+    <h2>Productos</h2>
+    <a href="{{ url_for('producto_nuevo') }}" class="btn btn-success">Nuevo Producto</a>
+  </div>
+  <div class="row mt-3">
+    {% for p in productos %}
+      <div class="col-md-4 mb-3">
+        <div class="card h-100">
+          {% if p.imagen %}
+            <img src="{{ url_for('uploaded_file', filename=p.imagen) }}" class="card-img-top" style="height:180px;object-fit:cover;">
+          {% endif %}
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">{{ p.nombre }}</h5>
+            <p class="card-text">Precio: {{ p.precio }}<br>Stock: {{ p.stock }}<br>Categoria: {{ p.categoria }}</p>
+            <div class="mt-auto">
+              <a href="{{ url_for('producto_detalle', id=p.id) }}" class="btn btn-primary">Detalles</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

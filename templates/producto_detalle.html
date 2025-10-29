@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>{{ producto.nombre }}</h2>
+  <div class="row">
+    <div class="col-md-6">
+      {% if producto.imagen %}
+        <img src="{{ url_for('uploaded_file', filename=producto.imagen) }}" class="img-fluid">
+      {% endif %}
+    </div>
+    <div class="col-md-6">
+      <p>Precio: {{ producto.precio }}</p>
+      <p>Stock: {{ producto.stock }}</p>
+      <p>Categoria: {{ producto.categoria }}</p>
+      <a href="{{ url_for('producto_editar', id=producto.id) }}" class="btn btn-warning">Editar</a>
+      <form action="{{ url_for('producto_eliminar', id=producto.id) }}" method="post" style="display:inline-block;" onsubmit="return confirm('Eliminar producto?');">
+        <button class="btn btn-danger">Eliminar</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

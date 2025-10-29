@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Bienvenido — Mini Sistema de Ventas</h1>
+  <div class="row">
+    <div class="col-md-8">
+      <h3>Productos</h3>
+      <div class="row">
+        {% for p in productos %}
+          <div class="col-md-4 mb-3">
+            <div class="card h-100">
+              {% if p.imagen %}
+                <img src="{{ url_for('uploaded_file', filename=p.imagen) }}" class="card-img-top" style="height:180px;object-fit:cover;">
+              {% endif %}
+              <div class="card-body">
+                <h5 class="card-title">{{ p.nombre }}</h5>
+                <p class="card-text">Precio: {{ p.precio }}<br>Stock: {{ p.stock }}<br>Categoria: {{ p.categoria }}</p>
+                <a href="{{ url_for('producto_detalle', id=p.id) }}" class="btn btn-primary">Detalles</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="col-md-4">
+      <h3>Clientes</h3>
+      <a href="{{ url_for('clientes') }}" class="btn btn-outline-primary mb-2">Ver clientes</a>
+      <ul class="list-group">
+        {% for c in clientes %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ c.nombre }}
+            <a href="{{ url_for('cliente_editar', id=c.id) }}" class="btn btn-sm btn-secondary">Editar</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endblock %}

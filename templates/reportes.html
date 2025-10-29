@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Reportes</h2>
+  <h4>Ventas por día</h4>
+  <table class="table">
+    <thead><tr><th>Día</th><th>Total</th><th># Ventas</th></tr></thead>
+    <tbody>
+      {% for r in ventas_dia %}
+        <tr><td>{{ r.dia }}</td><td>{{ r.total_dia }}</td><td>{{ r.ventas }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h4>Ventas por cliente</h4>
+  <table class="table">
+    <thead><tr><th>Cliente</th><th>Total</th><th># Ventas</th></tr></thead>
+    <tbody>
+      {% for r in ventas_cliente %}
+        <tr><td>{{ r.nombre }}</td><td>{{ r.total_cliente or 0 }}</td><td>{{ r.ventas }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
